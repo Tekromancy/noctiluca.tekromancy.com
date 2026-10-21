@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { 
   Battery, 
-  BatteryCharging, 
   Footprints, 
   Heart, 
   CloudRain, 
@@ -17,8 +17,14 @@ import {
   Eye, 
   Sparkles, 
   RotateCcw,
-  Zap
+  Shuffle,
+  ExternalLink
 } from 'lucide-react';
+import {
+  PublicDomainArtwork,
+  getArtworksForState,
+  getRandomArtworkForState,
+} from '@/data/publicDomainArt';
 
 export type WeatherState = 'sunny' | 'golden' | 'clear_night' | 'rain' | 'thunderstorm' | 'snow' | 'fog';
 export type GlassTheme = 'obsidian' | 'frosted' | 'crystal';
@@ -49,6 +55,21 @@ export default function WatchSimulator({
   const [glassTheme, setGlassTheme] = useState<GlassTheme>(initialTheme);
   const [forecastMode, setForecastMode] = useState<'hourly' | 'daily'>('hourly');
   const [isAodMode, setIsAodMode] = useState(false);
+
+  // Public domain artwork state (randomly selected per weather state)
+  const [showPublicDomainArt, setShowPublicDomainArt] = useState(true);
+  const [activeArtwork, setActiveArtwork] = useState<PublicDomainArtwork>(() =>
+    getArtworksForState(initialWeather)[0]
+  );
+
+  // Randomly pick an artwork on client mount & whenever weather state changes
+  useEffect(() => {
+    setActiveArtwork(getRandomArtworkForState(weather));
+  }, [weather]);
+
+  const handleShuffleArtwork = () => {
+    setActiveArtwork((prev) => getRandomArtworkForState(weather, prev?.id));
+  };
 
   // Update clock every second
   useEffect(() => {
@@ -134,6 +155,7 @@ export default function WatchSimulator({
   };
 
   const currentWeather = weatherConfigs[weather];
+  const stateArtPool = getArtworksForState(weather);
 
   // Battery gauge color
   const getBatteryColor = () => {
@@ -146,18 +168,18 @@ export default function WatchSimulator({
   // Glass card styles
   const glassStyles = {
     obsidian: {
-      bg: 'rgba(5, 8, 17, 0.75)',
-      border: '1.5px solid rgba(0, 240, 255, 0.25)',
+      bg: 'rgba(5, 8, 17, 0.78)',
+      border: '1.5px solid rgba(0, 240, 255, 0.28)',
       shadow: '0 4px 20px rgba(0, 0, 0, 0.8)',
     },
     frosted: {
-      bg: 'rgba(9, 13, 22, 0.45)',
-      border: '1.5px solid rgba(255, 255, 255, 0.2)',
+      bg: 'rgba(9, 13, 22, 0.50)',
+      border: '1.5px solid rgba(255, 255, 255, 0.22)',
       shadow: '0 4px 15px rgba(0, 0, 0, 0.5)',
     },
     crystal: {
-      bg: 'rgba(9, 13, 22, 0.15)',
-      border: '1px solid rgba(255, 255, 255, 0.12)',
+      bg: 'rgba(9, 13, 22, 0.22)',
+      border: '1px solid rgba(255, 255, 255, 0.15)',
       shadow: '0 2px 10px rgba(0, 0, 0, 0.3)',
     },
   };
@@ -165,7 +187,6 @@ export default function WatchSimulator({
   const activeGlass = glassStyles[glassTheme];
 
   // Calculate SVG arc paths
-  // Center is (225, 225), radius is 215, strokeWidth 8
   const describeArc = (x: number, y: number, radius: number, startAngle: number, endAngle: number) => {
     const polarToCartesian = (centerX: number, centerY: number, r: number, angleInDegrees: number) => {
       const angleInRadians = ((angleInDegrees - 90) * Math.PI) / 180.0;
@@ -180,11 +201,6 @@ export default function WatchSimulator({
     return ['M', start.x, start.y, 'A', radius, radius, 0, largeArcFlag, 0, end.x, end.y].join(' ');
   };
 
-  // Arc angle spans from watchface.xml:
-  // Top-Left: 280° to 344° (Span = 64°) -> Battery
-  // Top-Right: 16° to 80° (Span = 64°) -> Steps
-  // Bottom-Left: 196° to 260° (Span = 64°) -> Heart
-  // Bottom-Right: 100° to 164° (Span = 64°) -> Rain/UV
   const batteryPct = Math.min(100, Math.max(0, battery));
   const batteryEndAngle = 280 + (64 * batteryPct) / 100;
 
@@ -217,7 +233,7 @@ export default function WatchSimulator({
           </h2>
 
           <p className="text-slate-300 text-base sm:text-lg">
-            Experience the exact declarative Watch Face Format (WFF v2) geometry. Toggle atmospheric weather conditions, biometric sensors, bezel gauges, and ambient AOD mode in real time.
+            Experience the declarative Watch Face Format (WFF v2) geometry with randomly rotating <strong>Public Domain Celestial &amp; Meteorological Art</strong> under every weather state.
           </p>
         </div>
 
@@ -241,7 +257,27 @@ export default function WatchSimulator({
                       : `bg-gradient-to-b ${currentWeather.bgGradient} text-white`
                   }`}
                 >
-                  
+                  {/* Randomly Selected Public Domain Artwork Layer (Hidden in AOD) */}
+                  {!isAodMode && showPublicDomainArt && activeArtwork && (
+                    <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-full">
+                      <Image
+                        key={activeArtwork.id}
+                        src={activeArtwork.src}
+                        alt={activeArtwork.title}
+                        fill
+                        className="object-cover opacity-50 mix-blend-screen scale-105 transition-all duration-700"
+                      />
+                      {/* Radial vignette to keep bezel gauges and center typography ultra-legible */}
+                      <div
+                        className="absolute inset-0"
+                        style={{
+                          background:
+                            'radial-gradient(circle at 50% 50%, rgba(5,8,17,0.25) 0%, rgba(5,8,17,0.55) 68%, rgba(3,6,12,0.92) 100%)',
+                        }}
+                      />
+                    </div>
+                  )}
+
                   {/* Atmospheric Glow at Horizon (hidden in AOD) */}
                   {!isAodMode && (
                     <div
@@ -295,7 +331,7 @@ export default function WatchSimulator({
                       strokeLinecap="round"
                     />
 
-                    {/* Active Filled Gauge Arcs (Hidden or dim in AOD) */}
+                    {/* Active Filled Gauge Arcs (Hidden in AOD) */}
                     {!isAodMode && (
                       <>
                         {/* Battery Arc */}
@@ -381,7 +417,7 @@ export default function WatchSimulator({
                   <div className="relative z-20 flex-1 flex flex-col items-center justify-center space-y-2 w-full max-w-[280px]">
                     
                     {/* Date Pill (Tap to Calendar) */}
-                    <div className="px-3 py-0.5 rounded-full bg-black/40 border border-slate-700/60 text-[10px] font-mono text-slate-300 tracking-wider uppercase">
+                    <div className="px-3 py-0.5 rounded-full bg-black/50 border border-slate-700/60 text-[10px] font-mono text-slate-300 tracking-wider uppercase">
                       {time.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
                     </div>
 
@@ -494,15 +530,60 @@ export default function WatchSimulator({
 
               </div>
 
-              {/* Wear OS Crown Button on Hardware Frame */}
-              <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 w-3 h-10 rounded-r-md bg-slate-700 border border-slate-600 shadow-md cursor-pointer hover:bg-cyan-500 transition-colors" title="Physical Crown Button" />
+              {/* Wear OS Crown Button on Hardware Frame (Click to shuffle art!) */}
+              <button
+                onClick={handleShuffleArtwork}
+                className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 w-3 h-10 rounded-r-md bg-slate-700 border border-slate-600 shadow-md cursor-pointer hover:bg-cyan-500 transition-colors"
+                title="Press Crown to Shuffle Public Domain Art"
+                aria-label="Press Crown to Shuffle Public Domain Art"
+              />
             </div>
 
-            {/* Bottom hardware label */}
-            <div className="mt-4 flex items-center space-x-3 text-xs font-mono text-slate-400">
-              <span className="w-2 h-2 rounded-full bg-cyan-400" />
-              <span>450x450 PX • WEAR OS 5 (API 34+) • WFF v2</span>
-            </div>
+            {/* Active Public Domain Artwork Attribution Card */}
+            {activeArtwork && (
+              <div className="mt-5 w-full max-w-md p-3.5 rounded-2xl bg-obsidian-900/90 border border-cyan-500/30 flex items-center justify-between gap-3">
+                <div className="flex items-center space-x-3 min-w-0">
+                  <div className="relative w-12 h-12 rounded-xl overflow-hidden border border-cyan-400/40 flex-shrink-0">
+                    <Image
+                      src={activeArtwork.src}
+                      alt={activeArtwork.title}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-mono text-cyan-400 uppercase tracking-wider flex items-center space-x-1.5">
+                      <span>PUBLIC DOMAIN ART ({stateArtPool.findIndex((a) => a.id === activeArtwork.id) + 1}/{stateArtPool.length})</span>
+                      <span>•</span>
+                      <a
+                        href={activeArtwork.wikimediaCommonsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline hover:text-white inline-flex items-center space-x-0.5"
+                      >
+                        <span>Commons</span>
+                        <ExternalLink className="w-2.5 h-2.5" />
+                      </a>
+                    </div>
+                    <div className="text-xs font-cyber font-bold text-white truncate">
+                      {activeArtwork.title}
+                    </div>
+                    <div className="text-[11px] font-mono text-slate-400 truncate">
+                      {activeArtwork.artist} ({activeArtwork.year})
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  onClick={handleShuffleArtwork}
+                  className="px-3 py-2 rounded-xl bg-cyan-950/80 border border-cyan-400/40 text-cyan-300 hover:bg-cyan-400 hover:text-obsidian-950 font-mono text-xs font-bold transition-all flex items-center space-x-1.5 flex-shrink-0"
+                  title="Randomly select another public domain artwork for this state"
+                >
+                  <Shuffle className="w-3.5 h-3.5" />
+                  <span>Shuffle</span>
+                </button>
+              </div>
+            )}
 
           </div>
 
@@ -515,7 +596,7 @@ export default function WatchSimulator({
                 <div className="flex items-center space-x-2">
                   <Sliders className="w-5 h-5 text-cyan-400" />
                   <h3 className="font-cyber font-bold text-lg text-white">
-                    TELEMETRY & STATE CONTROLS
+                    TELEMETRY &amp; STATE CONTROLS
                   </h3>
                 </div>
                 <button
@@ -529,6 +610,7 @@ export default function WatchSimulator({
                     setUvIndex(3);
                     setNotifications(2);
                     setIsAodMode(false);
+                    setShowPublicDomainArt(true);
                   }}
                   className="p-1.5 rounded-lg bg-obsidian-950 border border-slate-800 text-slate-400 hover:text-cyan-400 text-xs flex items-center space-x-1"
                   title="Reset to defaults"
@@ -540,14 +622,29 @@ export default function WatchSimulator({
 
               {/* Weather Condition Select */}
               <div className="space-y-2">
-                <label className="text-xs font-mono text-slate-400 uppercase tracking-wider block">
-                  Meteorological Atmosphere
-                </label>
+                <div className="flex items-center justify-between">
+                  <label className="text-xs font-mono text-slate-400 uppercase tracking-wider block">
+                    Meteorological Atmosphere (Auto-Randomizes Art)
+                  </label>
+                  <button
+                    onClick={() => setShowPublicDomainArt(!showPublicDomainArt)}
+                    className={`text-[10px] font-mono px-2 py-0.5 rounded border transition-colors ${
+                      showPublicDomainArt
+                        ? 'bg-cyan-950/70 border-cyan-400 text-cyan-300'
+                        : 'bg-obsidian-950 border-slate-800 text-slate-500'
+                    }`}
+                  >
+                    {showPublicDomainArt ? '✦ Art Layer: ON' : 'Art Layer: OFF'}
+                  </button>
+                </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {(Object.keys(weatherConfigs) as WeatherState[]).map((wKey) => (
                     <button
                       key={wKey}
-                      onClick={() => setWeather(wKey)}
+                      onClick={() => {
+                        setWeather(wKey);
+                        setActiveArtwork(getRandomArtworkForState(wKey));
+                      }}
                       className={`p-2 rounded-lg text-left text-xs font-mono border transition-all ${
                         weather === wKey
                           ? 'bg-cyan-950/60 border-cyan-400 text-cyan-300 font-bold'
@@ -667,7 +764,7 @@ export default function WatchSimulator({
                 {/* Forecast Strip & Clock format */}
                 <div className="space-y-2">
                   <label className="text-xs font-mono text-slate-400 block">
-                    Forecast & Clock Display
+                    Forecast &amp; Clock Display
                   </label>
                   <div className="flex space-x-2">
                     <button
