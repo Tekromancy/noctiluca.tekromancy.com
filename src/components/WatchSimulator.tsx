@@ -102,7 +102,7 @@ export default function WatchSimulator({
       temp: '76°',
       highLow: 'H:81° L:56°',
       condition: 'Clear Sky',
-      icon: <Sun className="w-6 h-6 text-amber-400" />,
+      icon: <Sun className="w-6 h-6 text-amber-400 drop-shadow-[0_0_2px_#000] drop-shadow-[0_0_4px_#000]" />,
       bgGradient: 'from-sky-900 via-sky-950 to-obsidian-950',
       horizonGlow: '#f59e0b',
     },
@@ -111,7 +111,7 @@ export default function WatchSimulator({
       temp: '68°',
       highLow: 'H:74° L:52°',
       condition: 'Sunset Glow',
-      icon: <Sun className="w-6 h-6 text-rose-400" />,
+      icon: <Sun className="w-6 h-6 text-rose-400 drop-shadow-[0_0_2px_#000] drop-shadow-[0_0_4px_#000]" />,
       bgGradient: 'from-amber-950 via-rose-950 to-obsidian-950',
       horizonGlow: '#fb7185',
     },
@@ -120,7 +120,7 @@ export default function WatchSimulator({
       temp: '64°',
       highLow: 'H:72° L:50°',
       condition: 'Starlit Indigo',
-      icon: <Moon className="w-6 h-6 text-cyan-300" />,
+      icon: <Moon className="w-6 h-6 text-cyan-300 drop-shadow-[0_0_2px_#000] drop-shadow-[0_0_4px_#000]" />,
       bgGradient: 'from-indigo-950 via-slate-950 to-obsidian-950',
       horizonGlow: '#00f0ff',
     },
@@ -129,7 +129,7 @@ export default function WatchSimulator({
       temp: '58°',
       highLow: 'H:62° L:54°',
       condition: 'Hydro Drizzle',
-      icon: <CloudRain className="w-6 h-6 text-cyan-400" />,
+      icon: <CloudRain className="w-6 h-6 text-cyan-400 drop-shadow-[0_0_2px_#000] drop-shadow-[0_0_4px_#000]" />,
       bgGradient: 'from-cyan-950 via-slate-950 to-obsidian-950',
       horizonGlow: '#06b6d4',
     },
@@ -138,7 +138,7 @@ export default function WatchSimulator({
       temp: '65°',
       highLow: 'H:70° L:60°',
       condition: 'Severe Plasma',
-      icon: <CloudLightning className="w-6 h-6 text-purple-400 animate-pulse" />,
+      icon: <CloudLightning className="w-6 h-6 text-purple-400 animate-pulse drop-shadow-[0_0_2px_#000] drop-shadow-[0_0_4px_#000]" />,
       bgGradient: 'from-purple-950 via-slate-950 to-obsidian-950',
       horizonGlow: '#a855f7',
     },
@@ -147,7 +147,7 @@ export default function WatchSimulator({
       temp: '28°',
       highLow: 'H:32° L:22°',
       condition: 'Glacial Cryo',
-      icon: <CloudSnow className="w-6 h-6 text-sky-300" />,
+      icon: <CloudSnow className="w-6 h-6 text-sky-300 drop-shadow-[0_0_2px_#000] drop-shadow-[0_0_4px_#000]" />,
       bgGradient: 'from-sky-950 via-slate-950 to-obsidian-950',
       horizonGlow: '#38bdf8',
     },
@@ -156,7 +156,7 @@ export default function WatchSimulator({
       temp: '54°',
       highLow: 'H:58° L:48°',
       condition: 'Dense Vapor',
-      icon: <CloudFog className="w-6 h-6 text-slate-400" />,
+      icon: <CloudFog className="w-6 h-6 text-slate-400 drop-shadow-[0_0_2px_#000] drop-shadow-[0_0_4px_#000]" />,
       bgGradient: 'from-slate-900 via-slate-950 to-obsidian-950',
       horizonGlow: '#64748b',
     },
@@ -727,7 +727,7 @@ export default function WatchSimulator({
                             background: 'rgba(5, 8, 17, 0.10)',
                           }}
                         >
-                          <div className="text-lg sm:text-2xl leading-none mb-0.5 [text-shadow:_0_1px_3px_#000]">
+                          <div className="text-lg sm:text-2xl leading-none mb-0.5 [text-shadow:_-2px_-2px_0_#000,_2px_-2px_0_#000,_-2px_2px_0_#000,_2px_2px_0_#000,_0_2px_5px_#000]">
                             {weather === 'clear_night' ? '🌕' : '☀️'}
                           </div>
                           <span className="font-cyber font-black text-lg sm:text-xl text-white leading-none [text-shadow:_-4px_-4px_0_#000,_4px_-4px_0_#000,_-4px_4px_0_#000,_4px_4px_0_#000,_-4px_0_0_#000,_4px_0_0_#000,_0_-4px_0_#000,_0_4px_0_#000,_-2.5px_-2.5px_0_#000,_2.5px_-2.5px_0_#000,_-2.5px_2.5px_0_#000,_2.5px_2.5px_0_#000,_0_3px_8px_rgba(0,0,0,0.95)]">
