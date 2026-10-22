@@ -273,14 +273,14 @@ export default function WatchSimulator({
                         src={activeArtwork.src}
                         alt={activeArtwork.title}
                         fill
-                        className="object-cover opacity-85 mix-blend-screen scale-105 transition-all duration-700"
+                        className="object-cover opacity-95 scale-105 transition-all duration-700"
                       />
                       {/* Softened radial vignette to let art shine through while preserving outer gauge contrast */}
                       <div
                         className="absolute inset-0"
                         style={{
                           background:
-                            'radial-gradient(circle at 50% 50%, rgba(5,8,17,0.10) 0%, rgba(5,8,17,0.30) 65%, rgba(3,6,12,0.72) 100%)',
+                            'radial-gradient(circle at 50% 50%, rgba(5,8,17,0.0) 0%, rgba(5,8,17,0.05) 70%, rgba(3,6,12,0.50) 100%)',
                         }}
                       />
                     </div>
@@ -502,17 +502,17 @@ export default function WatchSimulator({
                           top: '18.67%',
                           width: '22.22%',
                           height: '22.22%',
-                          background: isAodMode ? 'rgba(5, 8, 17, 0.7)' : 'rgba(5, 8, 17, 0.36)',
+                          background: isAodMode ? 'rgba(5, 8, 17, 0.7)' : 'rgba(5, 8, 17, 0.10)',
                         }}
                       >
-                        <span className="text-[7px] sm:text-[8px] font-mono text-cyan-300/80 uppercase tracking-widest leading-none">
+                        <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold uppercase tracking-widest leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                           {ampm}
                         </span>
-                        <span className="font-cyber font-black text-xs sm:text-sm text-white/85 tracking-tight leading-tight">
+                        <span className="font-cyber font-black text-sm sm:text-base text-white tracking-tight leading-tight [text-shadow:_0_1px_3px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                           {hours}:{minutes}
                         </span>
                         {!isAodMode && (
-                          <span className="text-[8px] font-mono text-cyan-400/75 leading-none">:{seconds}</span>
+                          <span className="text-[9px] sm:text-[10px] font-mono text-white font-bold leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">:{seconds}</span>
                         )}
                       </div>
 
@@ -524,16 +524,16 @@ export default function WatchSimulator({
                           top: '18.67%',
                           width: '22.22%',
                           height: '22.22%',
-                          background: isAodMode ? 'rgba(5, 8, 17, 0.7)' : 'rgba(5, 8, 17, 0.36)',
+                          background: isAodMode ? 'rgba(5, 8, 17, 0.7)' : 'rgba(5, 8, 17, 0.10)',
                         }}
                       >
-                        <span className="text-[7px] sm:text-[8px] font-mono text-purple-300/90 uppercase tracking-widest leading-none">
+                        <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold uppercase tracking-widest leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                           {time.toLocaleDateString('en-US', { weekday: 'short' })}
                         </span>
-                        <span className="font-cyber font-black text-sm sm:text-base text-white/90 leading-tight">
+                        <span className="font-cyber font-black text-base sm:text-lg text-white leading-tight [text-shadow:_0_1px_3px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                           {String(time.getDate()).padStart(2, '0')}
                         </span>
-                        <span className="text-[7px] sm:text-[8px] font-mono text-slate-300/80 uppercase leading-none">
+                        <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold uppercase leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                           {time.toLocaleDateString('en-US', { month: 'short' })}
                         </span>
                       </div>
@@ -547,13 +547,13 @@ export default function WatchSimulator({
                             top: '7.11%',
                             width: '15.11%',
                             height: '15.11%',
-                            background: 'rgba(5, 8, 17, 0.38)',
+                            background: 'rgba(5, 8, 17, 0.10)',
                           }}
                         >
-                          <span className="text-[7px] font-mono text-amber-300 font-bold leading-none">
+                          <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                             {weather === 'clear_night' ? '🌕 LUN' : '☀️ SOL'}
                           </span>
-                          <span className="text-[8px] font-mono text-white font-semibold leading-tight mt-0.5">
+                          <span className="text-[9px] sm:text-[10px] font-mono text-white font-bold leading-tight mt-0.5 [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                             6:48P
                           </span>
                         </div>
@@ -568,17 +568,17 @@ export default function WatchSimulator({
                             top: '55.11%',
                             width: '24.89%',
                             height: '24.89%',
-                            background: 'rgba(5, 8, 17, 0.42)',
+                            background: 'rgba(5, 8, 17, 0.12)',
                           }}
                         >
                           <div className="scale-[0.65] -my-1.5">{currentWeather.icon}</div>
-                          <span className="font-cyber font-black text-xs sm:text-sm text-white leading-none">
+                          <span className="font-cyber font-black text-sm sm:text-base text-white leading-none [text-shadow:_0_1px_3px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                             {currentWeather.temp}
                           </span>
-                          <span className="text-[7px] sm:text-[8px] font-mono text-cyan-300 truncate max-w-[72px] leading-tight">
+                          <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold truncate max-w-[76px] leading-tight [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                             {currentWeather.condition}
                           </span>
-                          <span className="text-[7px] font-mono text-slate-300/90 leading-none">
+                          <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                             {currentWeather.highLow}
                           </span>
                         </div>
@@ -593,16 +593,16 @@ export default function WatchSimulator({
                             top: '42.22%',
                             width: '16.89%',
                             height: '16.89%',
-                            background: 'rgba(5, 8, 17, 0.38)',
+                            background: 'rgba(5, 8, 17, 0.10)',
                           }}
                         >
-                          <span className="text-[7px] font-mono text-cyan-300 font-bold leading-none">
+                          <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                             {forecastMode === 'hourly' ? '+1H' : 'THU'}
                           </span>
-                          <span className="text-[10px] sm:text-xs font-cyber font-bold text-white leading-tight">
+                          <span className="text-xs sm:text-sm font-cyber font-bold text-white leading-tight [text-shadow:_0_1px_3px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                             {forecastMode === 'hourly' ? '74°' : '78°'}
                           </span>
-                          <span className="text-[7px] font-mono text-slate-300 leading-none">
+                          <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                             {forecastMode === 'hourly' ? '💧10%' : 'L:54°'}
                           </span>
                         </div>
@@ -617,16 +617,16 @@ export default function WatchSimulator({
                             top: '61.56%',
                             width: '16.44%',
                             height: '16.44%',
-                            background: 'rgba(5, 8, 17, 0.38)',
+                            background: 'rgba(5, 8, 17, 0.10)',
                           }}
                         >
-                          <span className="text-[7px] font-mono text-sky-300 font-bold leading-none">
+                          <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                             {forecastMode === 'hourly' ? '+2H' : 'FRI'}
                           </span>
-                          <span className="text-[10px] sm:text-xs font-cyber font-bold text-white leading-tight">
+                          <span className="text-xs sm:text-sm font-cyber font-bold text-white leading-tight [text-shadow:_0_1px_3px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                             {forecastMode === 'hourly' ? '70°' : '72°'}
                           </span>
-                          <span className="text-[7px] font-mono text-slate-300 leading-none">
+                          <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                             {forecastMode === 'hourly' ? '💧25%' : 'L:50°'}
                           </span>
                         </div>
@@ -641,16 +641,16 @@ export default function WatchSimulator({
                             top: '61.56%',
                             width: '16.44%',
                             height: '16.44%',
-                            background: 'rgba(5, 8, 17, 0.38)',
+                            background: 'rgba(5, 8, 17, 0.10)',
                           }}
                         >
-                          <span className="text-[7px] font-mono text-indigo-300 font-bold leading-none">
+                          <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                             {forecastMode === 'hourly' ? '+3H' : 'SAT'}
                           </span>
-                          <span className="text-[10px] sm:text-xs font-cyber font-bold text-white leading-tight">
+                          <span className="text-xs sm:text-sm font-cyber font-bold text-white leading-tight [text-shadow:_0_1px_3px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                             {forecastMode === 'hourly' ? '68°' : '80°'}
                           </span>
-                          <span className="text-[7px] font-mono text-slate-300 leading-none">
+                          <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                             {forecastMode === 'hourly' ? '💧40%' : 'L:55°'}
                           </span>
                         </div>
@@ -665,16 +665,16 @@ export default function WatchSimulator({
                             top: '42.22%',
                             width: '16.89%',
                             height: '16.89%',
-                            background: 'rgba(5, 8, 17, 0.38)',
+                            background: 'rgba(5, 8, 17, 0.10)',
                           }}
                         >
-                          <span className="text-[7px] font-mono text-sky-300 font-bold leading-none">
+                          <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                             💧{rainChance}%
                           </span>
-                          <span className="text-[9px] sm:text-[10px] font-cyber font-bold text-amber-300 leading-tight">
+                          <span className="text-[11px] sm:text-xs font-cyber font-bold text-white leading-tight [text-shadow:_0_1px_3px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                             {weather === 'clear_night' ? '🌕 84%' : `UV ${uvIndex}`}
                           </span>
-                          <span className="text-[7px] font-mono text-slate-300 leading-none">
+                          <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                             {weather === 'clear_night' ? 'WAXING' : uvIndex >= 6 ? 'HIGH' : 'LOW'}
                           </span>
                         </div>
@@ -892,27 +892,27 @@ export default function WatchSimulator({
                   {/* Bezel Arc Text Readouts (Top Layer z-40) */}
                   <div className="absolute inset-0 pointer-events-none z-40 text-[10px] sm:text-[11px] font-mono select-none">
                     {/* Top-Left: Battery */}
-                    <div className="absolute top-10 left-10 sm:top-12 sm:left-14 text-emerald-400 font-bold flex items-center space-x-1">
+                    <div className="absolute top-10 left-10 sm:top-12 sm:left-14 text-white text-[12px] sm:text-[13px] font-bold flex items-center space-x-1 [text-shadow:_0_1px_3px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                       <span>{isCharging ? '⚡CHG' : '⚡'}</span>
                       <span>{battery}%</span>
                     </div>
 
                     {/* Top-Right: Steps */}
-                    <div className="absolute top-10 right-10 sm:top-12 sm:right-14 text-sky-400 font-bold flex items-center space-x-1">
+                    <div className="absolute top-10 right-10 sm:top-12 sm:right-14 text-white text-[12px] sm:text-[13px] font-bold flex items-center space-x-1 [text-shadow:_0_1px_3px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                       {steps >= stepGoal && <span className="text-amber-300">★</span>}
                       <span>{steps.toLocaleString()}</span>
                       <span>👟</span>
                     </div>
 
                     {/* Bottom-Left: Heart Rate */}
-                    <div className="absolute bottom-10 left-10 sm:bottom-12 sm:left-14 text-rose-400 font-bold flex items-center space-x-1">
+                    <div className="absolute bottom-10 left-10 sm:bottom-12 sm:left-14 text-white text-[12px] sm:text-[13px] font-bold flex items-center space-x-1 [text-shadow:_0_1px_3px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                       <span className="text-rose-500 animate-pulse">❤️</span>
                       <span>{heartRate}</span>
                       <span className="text-[9px] text-slate-400">bpm</span>
                     </div>
 
                     {/* Bottom-Right: Rain & UV */}
-                    <div className="absolute bottom-10 right-10 sm:bottom-12 sm:right-14 text-blue-400 font-bold flex items-center space-x-1">
+                    <div className="absolute bottom-10 right-10 sm:bottom-12 sm:right-14 text-white text-[12px] sm:text-[13px] font-bold flex items-center space-x-1 [text-shadow:_0_1px_3px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                       <span>💧{rainChance}%</span>
                       <span className="text-slate-400">•</span>
                       <span>UV{uvIndex}</span>
