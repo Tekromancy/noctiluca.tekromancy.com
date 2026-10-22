@@ -18,7 +18,8 @@ import {
   Sparkles, 
   RotateCcw,
   Shuffle,
-  ExternalLink
+  ExternalLink,
+  Clock
 } from 'lucide-react';
 import {
   PublicDomainArtwork,
@@ -28,6 +29,7 @@ import {
 
 export type WeatherState = 'sunny' | 'golden' | 'clear_night' | 'rain' | 'thunderstorm' | 'snow' | 'fog';
 export type GlassTheme = 'obsidian' | 'frosted' | 'crystal';
+export type ClockStyle = 'digital' | 'analog';
 
 interface WatchSimulatorProps {
   initialWeather?: WeatherState;
@@ -41,6 +43,7 @@ export default function WatchSimulator({
   // Time state
   const [time, setTime] = useState(new Date());
   const [is24Hour, setIs24Hour] = useState(false);
+  const [clockStyle, setClockStyle] = useState<ClockStyle>('digital');
 
   // Sensor & Complication simulation states
   const [battery, setBattery] = useState(84);
@@ -86,6 +89,11 @@ export default function WatchSimulator({
   const minutes = time.getMinutes().toString().padStart(2, '0');
   const seconds = time.getSeconds().toString().padStart(2, '0');
   const ampm = time.getHours() >= 12 ? 'PM' : 'AM';
+
+  // Analog clock angles (matching WFF v2 AnalogClock)
+  const secondAngle = time.getSeconds() * 6;
+  const minuteAngle = time.getMinutes() * 6 + time.getSeconds() * 0.1;
+  const hourAngle = (time.getHours() % 12) * 30 + time.getMinutes() * 0.5;
 
   // Weather profiles
   const weatherConfigs = {
@@ -165,22 +173,22 @@ export default function WatchSimulator({
     return '#f43f5e';
   };
 
-  // Glass card styles
+  // Glass card styles - Reduced opacities to enhance background art visibility
   const glassStyles = {
     obsidian: {
-      bg: 'rgba(5, 8, 17, 0.78)',
-      border: '1.5px solid rgba(0, 240, 255, 0.28)',
-      shadow: '0 4px 20px rgba(0, 0, 0, 0.8)',
+      bg: 'rgba(5, 8, 17, 0.32)',
+      border: '1.5px solid rgba(0, 240, 255, 0.32)',
+      shadow: '0 4px 20px rgba(0, 0, 0, 0.65)',
     },
     frosted: {
-      bg: 'rgba(9, 13, 22, 0.50)',
+      bg: 'rgba(9, 13, 22, 0.18)',
       border: '1.5px solid rgba(255, 255, 255, 0.22)',
-      shadow: '0 4px 15px rgba(0, 0, 0, 0.5)',
+      shadow: '0 4px 15px rgba(0, 0, 0, 0.45)',
     },
     crystal: {
-      bg: 'rgba(9, 13, 22, 0.22)',
-      border: '1px solid rgba(255, 255, 255, 0.15)',
-      shadow: '0 2px 10px rgba(0, 0, 0, 0.3)',
+      bg: 'rgba(9, 13, 22, 0.08)',
+      border: '1px solid rgba(255, 255, 255, 0.16)',
+      shadow: '0 2px 10px rgba(0, 0, 0, 0.25)',
     },
   };
 
@@ -257,7 +265,7 @@ export default function WatchSimulator({
                       : `bg-gradient-to-b ${currentWeather.bgGradient} text-white`
                   }`}
                 >
-                  {/* Randomly Selected Public Domain Artwork Layer (Hidden in AOD) */}
+                  {/* Randomly Selected Public Domain Artwork Layer (Enhanced opacity, softened vignette) */}
                   {!isAodMode && showPublicDomainArt && activeArtwork && (
                     <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-full">
                       <Image
@@ -265,14 +273,14 @@ export default function WatchSimulator({
                         src={activeArtwork.src}
                         alt={activeArtwork.title}
                         fill
-                        className="object-cover opacity-50 mix-blend-screen scale-105 transition-all duration-700"
+                        className="object-cover opacity-85 mix-blend-screen scale-105 transition-all duration-700"
                       />
-                      {/* Radial vignette to keep bezel gauges and center typography ultra-legible */}
+                      {/* Softened radial vignette to let art shine through while preserving outer gauge contrast */}
                       <div
                         className="absolute inset-0"
                         style={{
                           background:
-                            'radial-gradient(circle at 50% 50%, rgba(5,8,17,0.25) 0%, rgba(5,8,17,0.55) 68%, rgba(3,6,12,0.92) 100%)',
+                            'radial-gradient(circle at 50% 50%, rgba(5,8,17,0.10) 0%, rgba(5,8,17,0.30) 65%, rgba(3,6,12,0.72) 100%)',
                         }}
                       />
                     </div>
@@ -296,37 +304,294 @@ export default function WatchSimulator({
                     </div>
                   )}
 
-                  {/* 4 Concentric Bezel Arcs SVG Layer */}
+                  {/* Center Content Container (Digital vs Analog Layout) */}
+                  {clockStyle === 'digital' ? (
+                    /* DIGITAL CLOCK LAYOUT: Hero Weather Card, Digital Time, Forecast Strip */
+                    <div className="relative z-10 flex-1 flex flex-col items-center justify-center space-y-2 w-full max-w-[280px]">
+                      {/* Date Pill (Tap to Calendar) */}
+                      <div className="px-3 py-0.5 rounded-full bg-black/50 border border-slate-700/60 text-[10px] font-mono text-slate-300 tracking-wider uppercase">
+                        {time.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
+                      </div>
+
+                      {/* Digital Clock Readout */}
+                      <div className="flex items-baseline space-x-1 font-cyber font-black tracking-tight leading-none text-center">
+                        <span className={`text-4xl sm:text-5xl ${isAodMode ? 'text-white' : 'text-slate-100 glow-text-cyan'}`}>
+                          {hours}:{minutes}
+                        </span>
+                        {!isAodMode && (
+                          <div className="flex flex-col text-left text-[10px] font-mono text-cyan-400 font-bold">
+                            <span>{ampm}</span>
+                            <span className="text-slate-400 text-[9px]">{seconds}s</span>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Hero Weather Card (Hidden in AOD to preserve <10% OPR) */}
+                      {!isAodMode ? (
+                        <div
+                          className="w-full rounded-2xl p-2.5 backdrop-blur-md transition-all duration-300 border"
+                          style={{
+                            background: activeGlass.bg,
+                            borderColor: activeGlass.border.split(' ')[2],
+                            boxShadow: activeGlass.shadow,
+                          }}
+                        >
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center space-x-2">
+                              {currentWeather.icon}
+                              <div>
+                                <div className="font-cyber font-bold text-base text-white leading-none">
+                                  {currentWeather.temp}
+                                </div>
+                                <div className="text-[10px] text-slate-300 font-medium">
+                                  {currentWeather.condition}
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="text-right text-[10px] font-mono text-slate-300 space-y-0.5">
+                              <div className="text-slate-400">{currentWeather.highLow}</div>
+                              <div className="text-amber-400 text-[9px] font-semibold">
+                                {weather === 'clear_night' ? '🌕 Waxing Gibbous' : `☀️ UV ${uvIndex} • ${uvIndex > 5 ? 'High' : 'Low'}`}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      ) : (
+                        /* AOD minimal indicator */
+                        <div className="text-center pt-2 font-mono text-[10px] text-slate-500">
+                          <span>AOD AMBIENT MODE // OPR &lt; 9.2%</span>
+                        </div>
+                      )}
+
+                      {/* Dual-Mode Forecast Strip (Hidden in AOD) */}
+                      {!isAodMode && (
+                        <div
+                          className="w-full rounded-xl px-2 py-1.5 backdrop-blur-sm border flex items-center justify-between text-[10px] font-mono"
+                          style={{
+                            background: activeGlass.bg,
+                            borderColor: activeGlass.border.split(' ')[2],
+                          }}
+                        >
+                          {forecastMode === 'hourly' ? (
+                            <>
+                              <div className="text-center">
+                                <span className="text-slate-400 block text-[9px]">NOW</span>
+                                <span className="font-bold text-white">{currentWeather.temp}</span>
+                              </div>
+                              <div className="text-slate-700">|</div>
+                              <div className="text-center">
+                                <span className="text-slate-400 block text-[9px]">+1H</span>
+                                <span className="font-bold text-cyan-300">74° 💧10%</span>
+                              </div>
+                              <div className="text-slate-700">|</div>
+                              <div className="text-center">
+                                <span className="text-slate-400 block text-[9px]">+2H</span>
+                                <span className="font-bold text-slate-300">70° 💧40%</span>
+                              </div>
+                            </>
+                          ) : (
+                            <>
+                              <div className="text-center">
+                                <span className="text-slate-400 block text-[9px]">THU</span>
+                                <span className="font-bold text-white">78°/54°</span>
+                              </div>
+                              <div className="text-slate-700">|</div>
+                              <div className="text-center">
+                                <span className="text-slate-400 block text-[9px]">FRI</span>
+                                <span className="font-bold text-cyan-300">72°/50°</span>
+                              </div>
+                              <div className="text-slate-700">|</div>
+                              <div className="text-center">
+                                <span className="text-slate-400 block text-[9px]">SAT</span>
+                                <span className="font-bold text-amber-300">80°/55°</span>
+                              </div>
+                            </>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    /* ANALOG CLOCK LAYOUT: Max real estate for public domain artwork + floating 6 o'clock weather pill */
+                    <div className="relative z-10 flex-1 flex flex-col items-center justify-between w-full max-w-[280px] py-4">
+                      {/* Date Pill at 12 o'clock */}
+                      <div className="px-3 py-0.5 rounded-full bg-black/60 border border-slate-700/60 text-[10px] font-mono text-cyan-300 tracking-wider uppercase backdrop-blur-md">
+                        {time.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
+                      </div>
+
+                      {/* Floating Weather Capsule at 6 o'clock (Matches WFF Analog layout) */}
+                      {!isAodMode ? (
+                        <div
+                          className="px-3.5 py-1.5 rounded-full backdrop-blur-md border flex items-center space-x-2 transition-all duration-300 shadow-lg mt-auto mb-2"
+                          style={{
+                            background: activeGlass.bg,
+                            borderColor: activeGlass.border.split(' ')[2],
+                            boxShadow: activeGlass.shadow,
+                          }}
+                        >
+                          <div className="scale-75 -m-1">{currentWeather.icon}</div>
+                          <span className="font-cyber font-bold text-xs text-white">{currentWeather.temp}</span>
+                          <span className="text-[10px] text-slate-300 font-mono">{currentWeather.condition}</span>
+                          <span className="text-slate-500 text-[10px]">•</span>
+                          <span className="text-[9px] text-amber-300 font-mono font-semibold">{currentWeather.highLow}</span>
+                        </div>
+                      ) : (
+                        <div className="text-center font-mono text-[9px] text-slate-500 mt-auto mb-2">
+                          <span>AOD AMBIENT // OPR &lt; 9.2%</span>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Analog Clock Hands SVG Layer (Rendered in Analog Mode) */}
+                  {clockStyle === 'analog' && (
+                    <svg
+                      className="absolute inset-0 w-full h-full pointer-events-none z-20"
+                      viewBox="0 0 450 450"
+                    >
+                      {/* 12 Hour Dial Ticks */}
+                      <g opacity="0.35">
+                        {Array.from({ length: 12 }).map((_, i) => {
+                          const angle = i * 30;
+                          const rad = ((angle - 90) * Math.PI) / 180;
+                          const x1 = 225 + 174 * Math.cos(rad);
+                          const y1 = 225 + 174 * Math.sin(rad);
+                          const x2 = 225 + 184 * Math.cos(rad);
+                          const y2 = 225 + 184 * Math.sin(rad);
+                          return (
+                            <line
+                              key={i}
+                              x1={x1}
+                              y1={y1}
+                              x2={x2}
+                              y2={y2}
+                              stroke={i % 3 === 0 ? '#00f0ff' : '#94a3b8'}
+                              strokeWidth={i % 3 === 0 ? '2.5' : '1.5'}
+                              strokeLinecap="round"
+                            />
+                          );
+                        })}
+                      </g>
+
+                      {/* Hour Hand */}
+                      <g transform={`rotate(${hourAngle} 225 225)`}>
+                        <path
+                          d="M 221 225 L 222.5 125 L 225 112 L 227.5 125 L 229 225 Z"
+                          fill="rgba(0,0,0,0.6)"
+                          transform="translate(2, 3)"
+                        />
+                        <path
+                          d="M 221 225 L 222.5 125 L 225 112 L 227.5 125 L 229 225 Z"
+                          fill="#f1f5f9"
+                          stroke="#00f0ff"
+                          strokeWidth="1.2"
+                        />
+                        <line
+                          x1="225"
+                          y1="130"
+                          x2="225"
+                          y2="210"
+                          stroke="#00f0ff"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                        />
+                      </g>
+
+                      {/* Minute Hand */}
+                      <g transform={`rotate(${minuteAngle} 225 225)`}>
+                        <path
+                          d="M 222 225 L 223.5 70 L 225 58 L 226.5 70 L 228 225 Z"
+                          fill="rgba(0,0,0,0.6)"
+                          transform="translate(2, 4)"
+                        />
+                        <path
+                          d="M 222 225 L 223.5 70 L 225 58 L 226.5 70 L 228 225 Z"
+                          fill="#ffffff"
+                          stroke="#38bdf8"
+                          strokeWidth="1.2"
+                        />
+                        <line
+                          x1="225"
+                          y1="75"
+                          x2="225"
+                          y2="215"
+                          stroke="#38bdf8"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                        />
+                      </g>
+
+                      {/* Second Hand (Sweeping needle, hidden in AOD) */}
+                      {!isAodMode && (
+                        <g transform={`rotate(${secondAngle} 225 225)`}>
+                          <line
+                            x1="225"
+                            y1="260"
+                            x2="225"
+                            y2="42"
+                            stroke="#00f0ff"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            filter="drop-shadow(0 0 4px #00f0ff)"
+                          />
+                          <circle cx="225" cy="245" r="3.5" fill="#00f0ff" />
+                          <circle cx="225" cy="80" r="3" fill="#00f0ff" />
+                        </g>
+                      )}
+
+                      {/* Center Cap / Jewel */}
+                      <circle
+                        cx="225"
+                        cy="225"
+                        r="7.5"
+                        fill="#050811"
+                        stroke="#00f0ff"
+                        strokeWidth="2"
+                        filter="drop-shadow(0 0 5px rgba(0, 240, 255, 0.6))"
+                      />
+                      <circle cx="225" cy="225" r="3" fill="#00f0ff" />
+                    </svg>
+                  )}
+
+                  {/* Bottom Complication Slot (Sunrise / Sunset) */}
+                  <div className="relative z-10 pb-1 text-[9px] font-mono text-slate-400 flex items-center space-x-1.5">
+                    <span>🌇 Sunset 6:48 PM</span>
+                  </div>
+
+                  {/* ============================================================== */}
+                  {/* TOP LAYER: 4 Concentric Bezel Arcs & Sensor Readouts           */}
+                  {/* Placed at z-30 & z-40 so gauges are NEVER obscured by cards/hands */}
+                  {/* ============================================================== */}
                   <svg
-                    className="absolute inset-0 w-full h-full pointer-events-none z-10"
+                    className="absolute inset-0 w-full h-full pointer-events-none z-30"
                     viewBox="0 0 450 450"
                   >
                     {/* Gauge Track Backgrounds (Dim) */}
                     <path
                       d={describeArc(225, 225, 215, 280, 344)}
                       fill="none"
-                      stroke={isAodMode ? '#1e293b' : 'rgba(255, 255, 255, 0.12)'}
+                      stroke={isAodMode ? '#1e293b' : 'rgba(255, 255, 255, 0.15)'}
                       strokeWidth="8"
                       strokeLinecap="round"
                     />
                     <path
                       d={describeArc(225, 225, 215, 16, 80)}
                       fill="none"
-                      stroke={isAodMode ? '#1e293b' : 'rgba(255, 255, 255, 0.12)'}
+                      stroke={isAodMode ? '#1e293b' : 'rgba(255, 255, 255, 0.15)'}
                       strokeWidth="8"
                       strokeLinecap="round"
                     />
                     <path
                       d={describeArc(225, 225, 215, 196, 260)}
                       fill="none"
-                      stroke={isAodMode ? '#1e293b' : 'rgba(255, 255, 255, 0.12)'}
+                      stroke={isAodMode ? '#1e293b' : 'rgba(255, 255, 255, 0.15)'}
                       strokeWidth="8"
                       strokeLinecap="round"
                     />
                     <path
                       d={describeArc(225, 225, 215, 100, 164)}
                       fill="none"
-                      stroke={isAodMode ? '#1e293b' : 'rgba(255, 255, 255, 0.12)'}
+                      stroke={isAodMode ? '#1e293b' : 'rgba(255, 255, 255, 0.15)'}
                       strokeWidth="8"
                       strokeLinecap="round"
                     />
@@ -371,9 +636,9 @@ export default function WatchSimulator({
                   </svg>
 
                   {/* 12 O'Clock Crown Jewel (Notification Beacon) */}
-                  <div className="relative z-20 pt-1 flex items-center justify-center">
+                  <div className="absolute top-2 inset-x-0 pointer-events-none z-40 flex items-center justify-center">
                     {notifications > 0 && !isAodMode && (
-                      <div className="relative group cursor-pointer" onClick={() => setNotifications(0)}>
+                      <div className="relative group pointer-events-auto cursor-pointer" onClick={() => setNotifications(0)}>
                         <div className="w-3 h-3 rounded-full bg-cyan-400 shadow-glow-cyan animate-pulse" />
                         <div className="absolute -top-1 -left-1 w-5 h-5 rounded-full border border-cyan-300 animate-ping pointer-events-none" />
                       </div>
@@ -383,8 +648,8 @@ export default function WatchSimulator({
                     )}
                   </div>
 
-                  {/* Bezel Arc Text Readouts */}
-                  <div className="absolute inset-0 pointer-events-none z-20 text-[10px] sm:text-[11px] font-mono select-none">
+                  {/* Bezel Arc Text Readouts (Top Layer z-40) */}
+                  <div className="absolute inset-0 pointer-events-none z-40 text-[10px] sm:text-[11px] font-mono select-none">
                     {/* Top-Left: Battery */}
                     <div className="absolute top-10 left-10 sm:top-12 sm:left-14 text-emerald-400 font-bold flex items-center space-x-1">
                       <span>{isCharging ? '⚡CHG' : '⚡'}</span>
@@ -411,119 +676,6 @@ export default function WatchSimulator({
                       <span className="text-slate-400">•</span>
                       <span>UV{uvIndex}</span>
                     </div>
-                  </div>
-
-                  {/* Main Center Content Container */}
-                  <div className="relative z-20 flex-1 flex flex-col items-center justify-center space-y-2 w-full max-w-[280px]">
-                    
-                    {/* Date Pill (Tap to Calendar) */}
-                    <div className="px-3 py-0.5 rounded-full bg-black/50 border border-slate-700/60 text-[10px] font-mono text-slate-300 tracking-wider uppercase">
-                      {time.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
-                    </div>
-
-                    {/* Digital Clock Readout */}
-                    <div className="flex items-baseline space-x-1 font-cyber font-black tracking-tight leading-none text-center">
-                      <span className={`text-4xl sm:text-5xl ${isAodMode ? 'text-white' : 'text-slate-100 glow-text-cyan'}`}>
-                        {hours}:{minutes}
-                      </span>
-                      {!isAodMode && (
-                        <div className="flex flex-col text-left text-[10px] font-mono text-cyan-400 font-bold">
-                          <span>{ampm}</span>
-                          <span className="text-slate-400 text-[9px]">{seconds}s</span>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Hero Weather Card (Hidden in AOD to preserve <10% OPR) */}
-                    {!isAodMode ? (
-                      <div
-                        className="w-full rounded-2xl p-2.5 backdrop-blur-md transition-all duration-300 border"
-                        style={{
-                          background: activeGlass.bg,
-                          borderColor: activeGlass.border.split(' ')[2],
-                          boxShadow: activeGlass.shadow,
-                        }}
-                      >
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center space-x-2">
-                            {currentWeather.icon}
-                            <div>
-                              <div className="font-cyber font-bold text-base text-white leading-none">
-                                {currentWeather.temp}
-                              </div>
-                              <div className="text-[10px] text-slate-300 font-medium">
-                                {currentWeather.condition}
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className="text-right text-[10px] font-mono text-slate-300 space-y-0.5">
-                            <div className="text-slate-400">{currentWeather.highLow}</div>
-                            <div className="text-amber-400 text-[9px] font-semibold">
-                              {weather === 'clear_night' ? '🌕 Waxing Gibbous' : `☀️ UV ${uvIndex} • ${uvIndex > 5 ? 'High' : 'Low'}`}
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    ) : (
-                      /* AOD minimal indicator */
-                      <div className="text-center pt-2 font-mono text-[10px] text-slate-500">
-                        <span>AOD AMBIENT MODE // OPR &lt; 9.2%</span>
-                      </div>
-                    )}
-
-                    {/* Dual-Mode Forecast Strip (Hidden in AOD) */}
-                    {!isAodMode && (
-                      <div
-                        className="w-full rounded-xl px-2 py-1.5 backdrop-blur-sm border flex items-center justify-between text-[10px] font-mono"
-                        style={{
-                          background: activeGlass.bg,
-                          borderColor: activeGlass.border.split(' ')[2],
-                        }}
-                      >
-                        {forecastMode === 'hourly' ? (
-                          <>
-                            <div className="text-center">
-                              <span className="text-slate-400 block text-[9px]">NOW</span>
-                              <span className="font-bold text-white">{currentWeather.temp}</span>
-                            </div>
-                            <div className="text-slate-700">|</div>
-                            <div className="text-center">
-                              <span className="text-slate-400 block text-[9px]">+1H</span>
-                              <span className="font-bold text-cyan-300">74° 💧10%</span>
-                            </div>
-                            <div className="text-slate-700">|</div>
-                            <div className="text-center">
-                              <span className="text-slate-400 block text-[9px]">+2H</span>
-                              <span className="font-bold text-slate-300">70° 💧40%</span>
-                            </div>
-                          </>
-                        ) : (
-                          <>
-                            <div className="text-center">
-                              <span className="text-slate-400 block text-[9px]">THU</span>
-                              <span className="font-bold text-white">78°/54°</span>
-                            </div>
-                            <div className="text-slate-700">|</div>
-                            <div className="text-center">
-                              <span className="text-slate-400 block text-[9px]">FRI</span>
-                              <span className="font-bold text-cyan-300">72°/50°</span>
-                            </div>
-                            <div className="text-slate-700">|</div>
-                            <div className="text-center">
-                              <span className="text-slate-400 block text-[9px]">SAT</span>
-                              <span className="font-bold text-amber-300">80°/55°</span>
-                            </div>
-                          </>
-                        )}
-                      </div>
-                    )}
-
-                  </div>
-
-                  {/* Bottom Complication Slot (Sunrise / Sunset) */}
-                  <div className="relative z-20 pb-1 text-[9px] font-mono text-slate-400 flex items-center space-x-1.5">
-                    <span>🌇 Sunset 6:48 PM</span>
                   </div>
 
                 </div>
@@ -611,6 +763,7 @@ export default function WatchSimulator({
                     setNotifications(2);
                     setIsAodMode(false);
                     setShowPublicDomainArt(true);
+                    setClockStyle('digital');
                   }}
                   className="p-1.5 rounded-lg bg-obsidian-950 border border-slate-800 text-slate-400 hover:text-cyan-400 text-xs flex items-center space-x-1"
                   title="Reset to defaults"
@@ -780,6 +933,42 @@ export default function WatchSimulator({
                       {is24Hour ? '24H' : '12H'}
                     </button>
                   </div>
+                </div>
+              </div>
+
+              {/* Clock Architecture: Digital vs Analog (Full Artwork Mode) */}
+              <div className="pt-2 border-t border-slate-800 space-y-2">
+                <div className="flex items-center justify-between">
+                  <label className="text-xs font-mono text-slate-400 block">
+                    Clock Face Architecture
+                  </label>
+                  <span className="text-[10px] font-mono text-cyan-400">
+                    {clockStyle === 'analog' ? '✦ Analog Mode: Maximizes Public Domain Art' : '✦ Digital Mode: Telemetry Dense'}
+                  </span>
+                </div>
+                <div className="flex space-x-2">
+                  <button
+                    onClick={() => setClockStyle('digital')}
+                    className={`flex-1 py-2 text-xs font-mono rounded-lg border flex items-center justify-center space-x-1.5 transition-all ${
+                      clockStyle === 'digital'
+                        ? 'bg-cyan-950/80 border-cyan-400 text-cyan-300 font-bold shadow-glow-cyan'
+                        : 'bg-obsidian-950 border-slate-800 text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    <Sliders className="w-3.5 h-3.5" />
+                    <span>Digital Cyberpunk</span>
+                  </button>
+                  <button
+                    onClick={() => setClockStyle('analog')}
+                    className={`flex-1 py-2 text-xs font-mono rounded-lg border flex items-center justify-center space-x-1.5 transition-all ${
+                      clockStyle === 'analog'
+                        ? 'bg-cyan-950/80 border-cyan-400 text-cyan-300 font-bold shadow-glow-cyan'
+                        : 'bg-obsidian-950 border-slate-800 text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    <Clock className="w-3.5 h-3.5" />
+                    <span>Analog (Full Art)</span>
+                  </button>
                 </div>
               </div>
 
