@@ -512,6 +512,116 @@ export default function WatchSimulator({
                         )}
                       </svg>
 
+                  {/* Analog Clock Hands SVG Layer (Rendered in Analog Mode) */}
+                  {clockStyle === 'analog' && (
+                    <svg
+                      className="absolute inset-0 w-full h-full pointer-events-none z-0"
+                      viewBox="0 0 450 450"
+                    >
+                      {/* 12 Hour Dial Ticks */}
+                      <g opacity="0.35">
+                        {Array.from({ length: 12 }).map((_, i) => {
+                          const angle = i * 30;
+                          const rad = ((angle - 90) * Math.PI) / 180;
+                          const x1 = 225 + 174 * Math.cos(rad);
+                          const y1 = 225 + 174 * Math.sin(rad);
+                          const x2 = 225 + 184 * Math.cos(rad);
+                          const y2 = 225 + 184 * Math.sin(rad);
+                          return (
+                            <line
+                              key={i}
+                              x1={x1}
+                              y1={y1}
+                              x2={x2}
+                              y2={y2}
+                              stroke={i % 3 === 0 ? '#00f0ff' : '#94a3b8'}
+                              strokeWidth={i % 3 === 0 ? '2.5' : '1.5'}
+                              strokeLinecap="round"
+                            />
+                          );
+                        })}
+                      </g>
+
+                      {/* Hour Hand */}
+                      <g transform={`rotate(${hourAngle} 225 225)`}>
+                        <path
+                          d="M 221 225 L 222.5 125 L 225 112 L 227.5 125 L 229 225 Z"
+                          fill="rgba(0,0,0,0.6)"
+                          transform="translate(2, 3)"
+                        />
+                        <path
+                          d="M 221 225 L 222.5 125 L 225 112 L 227.5 125 L 229 225 Z"
+                          fill="#f1f5f9"
+                          stroke="#00f0ff"
+                          strokeWidth="1.2"
+                        />
+                        <line
+                          x1="225"
+                          y1="130"
+                          x2="225"
+                          y2="210"
+                          stroke="#00f0ff"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                        />
+                      </g>
+
+                      {/* Minute Hand */}
+                      <g transform={`rotate(${minuteAngle} 225 225)`}>
+                        <path
+                          d="M 222 225 L 223.5 70 L 225 58 L 226.5 70 L 228 225 Z"
+                          fill="rgba(0,0,0,0.6)"
+                          transform="translate(2, 4)"
+                        />
+                        <path
+                          d="M 222 225 L 223.5 70 L 225 58 L 226.5 70 L 228 225 Z"
+                          fill="#ffffff"
+                          stroke="#38bdf8"
+                          strokeWidth="1.2"
+                        />
+                        <line
+                          x1="225"
+                          y1="75"
+                          x2="225"
+                          y2="215"
+                          stroke="#38bdf8"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                        />
+                      </g>
+
+                      {/* Second Hand (Sweeping needle, hidden in AOD) */}
+                      {!isAodMode && (
+                        <g transform={`rotate(${secondAngle} 225 225)`}>
+                          <line
+                            x1="225"
+                            y1="260"
+                            x2="225"
+                            y2="42"
+                            stroke="#00f0ff"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            filter="drop-shadow(0 0 4px #00f0ff)"
+                          />
+                          <circle cx="225" cy="245" r="3.5" fill="#00f0ff" />
+                          <circle cx="225" cy="80" r="3" fill="#00f0ff" />
+                        </g>
+                      )}
+
+                      {/* Center Cap / Jewel */}
+                      <circle
+                        cx="225"
+                        cy="225"
+                        r="7.5"
+                        fill="#050811"
+                        stroke="#00f0ff"
+                        strokeWidth="2"
+                        filter="drop-shadow(0 0 5px rgba(0, 240, 255, 0.6))"
+                      />
+                      <circle cx="225" cy="225" r="3" fill="#00f0ff" />
+                    </svg>
+                  )}
+
                       {/* 1. UPPER-LEFT (~10:30) SUB-DIAL: Digital Clock (x=108, y=64, 92x92 on 450 grid) */}
                       <div
                         className="absolute rounded-full flex flex-col items-center justify-center backdrop-blur-[1px] border border-cyan-400/25"
@@ -710,116 +820,6 @@ export default function WatchSimulator({
                         </div>
                       )}
                     </div>
-                  )}
-
-                  {/* Analog Clock Hands SVG Layer (Rendered in Analog Mode) */}
-                  {clockStyle === 'analog' && (
-                    <svg
-                      className="absolute inset-0 w-full h-full pointer-events-none z-20"
-                      viewBox="0 0 450 450"
-                    >
-                      {/* 12 Hour Dial Ticks */}
-                      <g opacity="0.35">
-                        {Array.from({ length: 12 }).map((_, i) => {
-                          const angle = i * 30;
-                          const rad = ((angle - 90) * Math.PI) / 180;
-                          const x1 = 225 + 174 * Math.cos(rad);
-                          const y1 = 225 + 174 * Math.sin(rad);
-                          const x2 = 225 + 184 * Math.cos(rad);
-                          const y2 = 225 + 184 * Math.sin(rad);
-                          return (
-                            <line
-                              key={i}
-                              x1={x1}
-                              y1={y1}
-                              x2={x2}
-                              y2={y2}
-                              stroke={i % 3 === 0 ? '#00f0ff' : '#94a3b8'}
-                              strokeWidth={i % 3 === 0 ? '2.5' : '1.5'}
-                              strokeLinecap="round"
-                            />
-                          );
-                        })}
-                      </g>
-
-                      {/* Hour Hand */}
-                      <g transform={`rotate(${hourAngle} 225 225)`}>
-                        <path
-                          d="M 221 225 L 222.5 125 L 225 112 L 227.5 125 L 229 225 Z"
-                          fill="rgba(0,0,0,0.6)"
-                          transform="translate(2, 3)"
-                        />
-                        <path
-                          d="M 221 225 L 222.5 125 L 225 112 L 227.5 125 L 229 225 Z"
-                          fill="#f1f5f9"
-                          stroke="#00f0ff"
-                          strokeWidth="1.2"
-                        />
-                        <line
-                          x1="225"
-                          y1="130"
-                          x2="225"
-                          y2="210"
-                          stroke="#00f0ff"
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                        />
-                      </g>
-
-                      {/* Minute Hand */}
-                      <g transform={`rotate(${minuteAngle} 225 225)`}>
-                        <path
-                          d="M 222 225 L 223.5 70 L 225 58 L 226.5 70 L 228 225 Z"
-                          fill="rgba(0,0,0,0.6)"
-                          transform="translate(2, 4)"
-                        />
-                        <path
-                          d="M 222 225 L 223.5 70 L 225 58 L 226.5 70 L 228 225 Z"
-                          fill="#ffffff"
-                          stroke="#38bdf8"
-                          strokeWidth="1.2"
-                        />
-                        <line
-                          x1="225"
-                          y1="75"
-                          x2="225"
-                          y2="215"
-                          stroke="#38bdf8"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                        />
-                      </g>
-
-                      {/* Second Hand (Sweeping needle, hidden in AOD) */}
-                      {!isAodMode && (
-                        <g transform={`rotate(${secondAngle} 225 225)`}>
-                          <line
-                            x1="225"
-                            y1="260"
-                            x2="225"
-                            y2="42"
-                            stroke="#00f0ff"
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                            filter="drop-shadow(0 0 4px #00f0ff)"
-                          />
-                          <circle cx="225" cy="245" r="3.5" fill="#00f0ff" />
-                          <circle cx="225" cy="80" r="3" fill="#00f0ff" />
-                        </g>
-                      )}
-
-                      {/* Center Cap / Jewel */}
-                      <circle
-                        cx="225"
-                        cy="225"
-                        r="7.5"
-                        fill="#050811"
-                        stroke="#00f0ff"
-                        strokeWidth="2"
-                        filter="drop-shadow(0 0 5px rgba(0, 240, 255, 0.6))"
-                      />
-                      <circle cx="225" cy="225" r="3" fill="#00f0ff" />
-                    </svg>
                   )}
 
                   {/* Bottom Complication Slot (Sunrise / Sunset in Legacy Digital Mode) */}
