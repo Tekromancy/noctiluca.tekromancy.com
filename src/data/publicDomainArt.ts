@@ -13,7 +13,7 @@ export interface PublicDomainArtwork {
 
 export const PUBLIC_DOMAIN_ARTWORKS: PublicDomainArtwork[] = [
   // ==========================================
-  // SUN (Sunny / Midday / Golden Hour) - 6 Works
+  // SUN (Sunny / Midday / Golden Hour) - 8 Works
   // ==========================================
   {
     id: 'art_sun_1',
@@ -87,9 +87,33 @@ export const PUBLIC_DOMAIN_ARTWORKS: PublicDomainArtwork[] = [
     description: 'Monumental expressionist sunrise blazing with radiant beams of light spreading across sea and land.',
     wikimediaCommonsUrl: 'https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Sun_(1910-1913)_-_Google_Art_Project.jpg',
   },
+  {
+    id: 'art_sun_7',
+    title: 'Sunset in the Yosemite Valley',
+    artist: 'Albert Bierstadt',
+    year: '1868',
+    collection: 'Haggin Museum (Public Domain)',
+    category: 'sun',
+    src: '/art/art_sun_7.jpg',
+    drawableName: 'art_sun_7',
+    description: 'Radiant golden rays of setting sunlight flooding between El Capitan and Bridalveil Fall in Yosemite Valley.',
+    wikimediaCommonsUrl: 'https://commons.wikimedia.org/wiki/File:Bierstadt_Albert_Sunset_in_the_Yosemite_Valley.jpg',
+  },
+  {
+    id: 'art_sun_8',
+    title: 'Twilight in the Wilderness',
+    artist: 'Frederic Edwin Church',
+    year: '1860',
+    collection: 'Cleveland Museum of Art (Public Domain)',
+    category: 'sun',
+    src: '/art/art_sun_8.jpg',
+    drawableName: 'art_sun_8',
+    description: 'Blazing crimson and golden amber sunset clouds reflected in still American wilderness waters.',
+    wikimediaCommonsUrl: 'https://commons.wikimedia.org/wiki/File:Frederic_Edwin_Church_-_Twilight_in_the_Wilderness.jpg',
+  },
 
   // ==========================================
-  // MOON (Clear Night) - 6 Works
+  // MOON (Clear Night) - 8 Works
   // ==========================================
   {
     id: 'art_moon_1',
@@ -163,9 +187,33 @@ export const PUBLIC_DOMAIN_ARTWORKS: PublicDomainArtwork[] = [
     description: 'Dramatic 19th-century plaster relief model and Woodburytype photograph of the rugged lunar surface.',
     wikimediaCommonsUrl: 'https://commons.wikimedia.org/wiki/File:Nasmyth_and_Carpenter_-_The_Moon_(1874)_Pl_XVI.jpg',
   },
+  {
+    id: 'art_moon_7',
+    title: 'Aurora Borealis',
+    artist: 'Frederic Edwin Church',
+    year: '1865',
+    collection: 'Smithsonian American Art Museum (Public Domain)',
+    category: 'moon',
+    src: '/art/art_moon_7.jpg',
+    drawableName: 'art_moon_7',
+    description: 'Ethereal curtains of luminous green northern lights shimmering over Arctic ice floes and the schooner United States.',
+    wikimediaCommonsUrl: 'https://commons.wikimedia.org/wiki/File:Aurora_Borealis_by_Frederic_Edwin_Church.jpg',
+  },
+  {
+    id: 'art_moon_8',
+    title: 'Moonlit Night on the Dnieper (Noch na Dnepre)',
+    artist: 'Arkhip Kuindzhi',
+    year: '1880',
+    collection: 'State Russian Museum (Public Domain)',
+    category: 'moon',
+    src: '/art/art_moon_8.jpg',
+    drawableName: 'art_moon_8',
+    description: 'Legendary nocturnal luminescence of a glowing greenish full moon mirrored across the wide expanse of the Dnieper River.',
+    wikimediaCommonsUrl: 'https://commons.wikimedia.org/wiki/File:Kuindzhi_Moonlit_night_on_the_Dnieper_1880_grm_x2.jpg',
+  },
 
   // ==========================================
-  // RAIN (Rain & Drizzle) - 5 Works
+  // RAIN (Rain & Drizzle) - 8 Works
   // ==========================================
   {
     id: 'art_rain_1',
@@ -227,9 +275,45 @@ export const PUBLIC_DOMAIN_ARTWORKS: PublicDomainArtwork[] = [
     description: 'Sublime master wood engraving of cataclysmic rainfall and surging floodwaters overwhelming rock pinnacles.',
     wikimediaCommonsUrl: 'https://commons.wikimedia.org/wiki/File:Gustave_Dor%C3%A9_-_The_Deluge.jpg',
   },
+  {
+    id: 'art_rain_6',
+    title: 'Paris Street; Rainy Day (Rue de Paris, temps de pluie)',
+    artist: 'Gustave Caillebotte',
+    year: '1877',
+    collection: 'Art Institute of Chicago (Public Domain)',
+    category: 'rain',
+    src: '/art/art_rain_6.jpg',
+    drawableName: 'art_rain_6',
+    description: 'Masterpiece of rainy urban reflections on cobblestones under steel-gray Parisian skies.',
+    wikimediaCommonsUrl: 'https://commons.wikimedia.org/wiki/File:Paris_Street;_Rainy_Day.jpg',
+  },
+  {
+    id: 'art_rain_7',
+    title: 'Rainy Day, Boston',
+    artist: 'Childe Hassam',
+    year: '1885',
+    collection: 'Toledo Museum of Art (Public Domain)',
+    category: 'rain',
+    src: '/art/art_rain_7.jpg',
+    drawableName: 'art_rain_7',
+    description: 'American Impressionist street scene of glistening wet pavement and rain-slicked city carriages in Boston.',
+    wikimediaCommonsUrl: 'https://commons.wikimedia.org/wiki/File:Childe_Hassam_-_Rainy_Day,_Boston_-_Google_Art_Project.jpg',
+  },
+  {
+    id: 'art_rain_8',
+    title: 'Dragon Ascending to Heaven in Rain Clouds (Ryu sho ten)',
+    artist: 'Ogata Gekkō',
+    year: '1897',
+    collection: 'Gekko Zuihitsu / Woodblock Print (Public Domain)',
+    category: 'rain',
+    src: '/art/art_rain_8.jpg',
+    drawableName: 'art_rain_8',
+    description: 'Mythic serpentine dragon coiling upward through swirling storm clouds, rainfall, and vapor toward Mount Fuji.',
+    wikimediaCommonsUrl: 'https://commons.wikimedia.org/wiki/File:Ogata_Gekko_-_Ryu_sho_ten_edit.jpg',
+  },
 
   // ==========================================
-  // STORM (Thunderstorm) - 5 Works
+  // STORM (Thunderstorm) - 8 Works
   // ==========================================
   {
     id: 'art_storm_1',
@@ -291,9 +375,45 @@ export const PUBLIC_DOMAIN_ARTWORKS: PublicDomainArtwork[] = [
     description: 'Colossal canvas of swirling storm clouds, black precipices, and mountain torrents in the Colorado Rockies.',
     wikimediaCommonsUrl: 'https://commons.wikimedia.org/wiki/File:Albert_Bierstadt_-_A_Storm_in_the_Rocky_Mountains,_Mt._Rosalie_-_Google_Art_Project.jpg',
   },
+  {
+    id: 'art_storm_6',
+    title: 'The Great Wave off Kanagawa (Kanagawa-oki nami ura)',
+    artist: 'Katsushika Hokusai',
+    year: 'c. 1831',
+    collection: 'Thirty-six Views of Mount Fuji (Public Domain)',
+    category: 'storm',
+    src: '/art/art_storm_6.jpg',
+    drawableName: 'art_storm_6',
+    description: 'The world-famous towering ocean tempest wave with claw-like foam cresting over skiffs before Mount Fuji.',
+    wikimediaCommonsUrl: 'https://commons.wikimedia.org/wiki/File:The_Great_Wave_off_Kanagawa.jpg',
+  },
+  {
+    id: 'art_storm_7',
+    title: 'The Ninth Wave (Devyaty val)',
+    artist: 'Ivan Aivazovsky',
+    year: '1850',
+    collection: 'State Russian Museum (Public Domain)',
+    category: 'storm',
+    src: '/art/art_storm_7.jpg',
+    drawableName: 'art_storm_7',
+    description: 'The pinnacle of marine tempest painting: golden dawn sunlight piercing colossal emerald and amber breaking storm waves.',
+    wikimediaCommonsUrl: 'https://commons.wikimedia.org/wiki/File:Aivazovsky,_Ivan_-_The_Ninth_Wave.jpg',
+  },
+  {
+    id: 'art_storm_8',
+    title: 'The Gulf Stream',
+    artist: 'Winslow Homer',
+    year: '1899',
+    collection: 'Metropolitan Museum of Art (Public Domain)',
+    category: 'storm',
+    src: '/art/art_storm_8.jpg',
+    drawableName: 'art_storm_8',
+    description: 'Dramatic tropical tempest with surging deep indigo swells, breaking waves, and a distant waterspout squall.',
+    wikimediaCommonsUrl: 'https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_The_Gulf_Stream_(1899).jpg',
+  },
 
   // ==========================================
-  // SNOW (Snow & Ice) - 5 Works
+  // SNOW (Snow & Ice) - 8 Works
   // ==========================================
   {
     id: 'art_snow_1',
@@ -355,9 +475,45 @@ export const PUBLIC_DOMAIN_ARTWORKS: PublicDomainArtwork[] = [
     description: 'Pristine fresh snow draping rooftops and cherry trees while Fuji rises serenely in the clear frosty air.',
     wikimediaCommonsUrl: 'https://commons.wikimedia.org/wiki/File:Tea_house_at_Koishikawa._The_morning_after_a_snowfall.jpg',
   },
+  {
+    id: 'art_snow_6',
+    title: 'The Magpie (La Pie)',
+    artist: 'Claude Monet',
+    year: '1869',
+    collection: "Musée d'Orsay (Public Domain)",
+    category: 'snow',
+    src: '/art/art_snow_6.jpg',
+    drawableName: 'art_snow_6',
+    description: 'Pioneer Impressionist winter light capturing delicate pale-blue shadows and glistening frost across powdery snow.',
+    wikimediaCommonsUrl: 'https://commons.wikimedia.org/wiki/File:La_Pie_de_Monet.jpg',
+  },
+  {
+    id: 'art_snow_7',
+    title: 'The Drum Bridge at Meguro and Yuhi Hill in Snow',
+    artist: 'Utagawa Hiroshige',
+    year: '1857',
+    collection: 'One Hundred Famous Views of Edo (Public Domain)',
+    category: 'snow',
+    src: '/art/art_snow_7.jpg',
+    drawableName: 'art_snow_7',
+    description: 'Heavy snow falling softly over the arched stone drum bridge and silent pine hills of Edo.',
+    wikimediaCommonsUrl: 'https://commons.wikimedia.org/wiki/File:Hiroshige,_Drum_bridge_at_Meguro_and_Sunset_Hill,_1857.jpg',
+  },
+  {
+    id: 'art_snow_8',
+    title: 'Winter Landscape with Ice Skaters',
+    artist: 'Hendrick Avercamp',
+    year: 'c. 1608',
+    collection: 'Rijksmuseum, Amsterdam (Public Domain)',
+    category: 'snow',
+    src: '/art/art_snow_8.jpg',
+    drawableName: 'art_snow_8',
+    description: 'Dutch Golden Age panorama of lively figures upon a frozen river beneath misty frost-tinted winter skies.',
+    wikimediaCommonsUrl: 'https://commons.wikimedia.org/wiki/File:Winter_landscape_with_skaters,_by_Hendrick_Avercamp.jpg',
+  },
 
   // ==========================================
-  // CLOUDS / FOG / MIST - 5 Works
+  // CLOUDS / FOG / MIST / WIND - 8 Works
   // ==========================================
   {
     id: 'art_cloud_1',
@@ -418,6 +574,42 @@ export const PUBLIC_DOMAIN_ARTWORKS: PublicDomainArtwork[] = [
     drawableName: 'art_cloud_5',
     description: 'Dramatic shafts of sunlight breaking through billowing mountain storm clouds and misty alpine waterfalls.',
     wikimediaCommonsUrl: 'https://commons.wikimedia.org/wiki/File:Albert_Bierstadt_-_Among_the_Sierra_Nevada,_California_-_Google_Art_Project.jpg',
+  },
+  {
+    id: 'art_cloud_6',
+    title: 'Ejiri in Suruga Province: A Sudden Gust of Wind',
+    artist: 'Katsushika Hokusai',
+    year: 'c. 1830',
+    collection: 'Thirty-six Views of Mount Fuji (Public Domain)',
+    category: 'cloud',
+    src: '/art/art_cloud_6.jpg',
+    drawableName: 'art_cloud_6',
+    description: 'Swirling atmospheric gale scattering paper sheets into the sky across reed fields toward distant Mount Fuji.',
+    wikimediaCommonsUrl: 'https://commons.wikimedia.org/wiki/File:Ejiri_in_the_Suruga_province.jpg',
+  },
+  {
+    id: 'art_cloud_7',
+    title: 'Mountain Landscape with Rainbow (Gebirgslandschaft mit Regenbogen)',
+    artist: 'Caspar David Friedrich',
+    year: '1810',
+    collection: 'Museum Folkwang, Essen (Public Domain)',
+    category: 'cloud',
+    src: '/art/art_cloud_7.jpg',
+    drawableName: 'art_cloud_7',
+    description: 'Luminous atmospheric rainbow arching through dramatic brooding mountain clouds and vapor.',
+    wikimediaCommonsUrl: 'https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Gebirgslandschaft_mit_Regenbogen.jpg',
+  },
+  {
+    id: 'art_cloud_8',
+    title: 'Cotopaxi',
+    artist: 'Frederic Edwin Church',
+    year: '1862',
+    collection: 'Detroit Institute of Arts (Public Domain)',
+    category: 'cloud',
+    src: '/art/art_cloud_8.jpg',
+    drawableName: 'art_cloud_8',
+    description: 'Immense billowing volcanic ash and vapor clouds rising into atmospheric sunset haze over Andean peaks.',
+    wikimediaCommonsUrl: 'https://commons.wikimedia.org/wiki/File:Cotopaxi_church.jpg',
   },
 ];
 

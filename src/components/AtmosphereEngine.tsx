@@ -371,7 +371,7 @@ export default function AtmosphereEngine() {
         <div className="mt-16 pt-12 border-t border-slate-800/80">
           <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
             <div className="text-xs font-mono text-purple-400 uppercase tracking-widest">
-              PUBLIC DOMAIN ARCHIVE // 32 CURATED MASTERWORKS
+              PUBLIC DOMAIN ARCHIVE // 48 CURATED MASTERWORKS
             </div>
             <h3 className="text-xl sm:text-2xl font-cyber font-bold text-white uppercase">
               Celestial &amp; Meteorological Art Vault
