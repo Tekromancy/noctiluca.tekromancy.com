@@ -443,88 +443,106 @@ export default function WatchSimulator({
                         />
                         {!isAodMode && (
                           <>
-                            {/* Upper-Left Digital Sub-Dial Sweep Arc (cx=142, cy=134, r=47) */}
-                            <circle cx="142" cy="134" r="47" fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="2.5" />
+                            {/* Upper-Left (~10:30) Digital Sub-Dial Sweep Arc (cx=154, cy=110, r=41) */}
+                            <circle cx="154" cy="110" r="41" fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="2.5" />
                             <path
-                              d={describeArc(142, 134, 47, 0, Math.max(6, (Number(seconds) / 60) * 360))}
+                              d={describeArc(154, 110, 41, 0, Math.max(6, (Number(seconds) / 60) * 360))}
                               fill="none"
                               stroke="#00f0ff"
                               strokeWidth="2.5"
                               strokeLinecap="round"
-                              opacity="0.7"
+                              opacity="0.8"
                             />
-                            {/* Upper-Right Date Sub-Dial Month Progress Arc (cx=308, cy=134, r=47) */}
-                            <circle cx="308" cy="134" r="47" fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="2.5" />
+                            {/* Upper-Right (~1:30) Date Sub-Dial Month Progress Arc (cx=296, cy=110, r=41) */}
+                            <circle cx="296" cy="110" r="41" fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="2.5" />
                             <path
-                              d={describeArc(308, 134, 47, 0, Math.max(12, (time.getDate() / 31) * 360))}
+                              d={describeArc(296, 110, 41, 0, Math.max(12, (time.getDate() / 31) * 360))}
                               fill="none"
                               stroke="#c084fc"
                               strokeWidth="2.5"
                               strokeLinecap="round"
-                              opacity="0.7"
+                              opacity="0.8"
                             />
-                            {/* Top-Center Celestial Sub-Dial Solar Arc (cx=225, cy=66, r=32) */}
-                            <circle cx="225" cy="66" r="32" fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="2" />
+                            {/* Top-Center 12 O'Clock Celestial Sub-Dial Solar Arc (cx=225, cy=60, r=27) */}
+                            <circle cx="225" cy="60" r="27" fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="2" />
                             <path
-                              d={describeArc(225, 66, 32, 0, Math.max(15, ((time.getHours() + time.getMinutes() / 60) / 24) * 360))}
+                              d={describeArc(225, 60, 27, 0, Math.max(15, ((time.getHours() + time.getMinutes() / 60) / 24) * 360))}
                               fill="none"
                               stroke="#fbbf24"
                               strokeWidth="2"
                               strokeLinecap="round"
-                              opacity="0.75"
+                              opacity="0.8"
                             />
-                            {/* Center-Bottom Primary Weather Dual Gauge Arcs (cx=225, cy=304, r=53) */}
-                            <path d={describeArc(225, 304, 53, 200, 340)} fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="3.5" strokeLinecap="round" />
-                            <path d={describeArc(225, 304, 53, 200, 305)} fill="none" stroke="#38bdf8" strokeWidth="3.5" strokeLinecap="round" opacity="0.85" />
-                            <path d={describeArc(225, 304, 53, 20, 160)} fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="3.5" strokeLinecap="round" />
+                            {/* 9 O'Clock HERO "NOW" Weather Dual Gauge Arcs (cx=110, cy=220, r=57) */}
+                            <path d={describeArc(110, 220, 57, 200, 340)} fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth="4" strokeLinecap="round" />
+                            <path d={describeArc(110, 220, 57, 200, 305)} fill="none" stroke="#00f0ff" strokeWidth="4" strokeLinecap="round" opacity="0.9" />
+                            <path d={describeArc(110, 220, 57, 20, 160)} fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth="4" strokeLinecap="round" />
                             <path
-                              d={describeArc(225, 304, 53, 20, 20 + Math.min(140, (uvIndex / 11) * 140))}
+                              d={describeArc(110, 220, 57, 20, 20 + Math.min(140, (rainChance / 100) * 140))}
                               fill="none"
-                              stroke="#fbbf24"
-                              strokeWidth="3.5"
+                              stroke="#38bdf8"
+                              strokeWidth="4"
                               strokeLinecap="round"
-                              opacity="0.85"
+                              opacity="0.9"
                             />
-                            {/* Orbiting Forecast & Atmosphere Sub-Dial Gauge Rings */}
-                            <circle cx="96" cy="228" r="36" fill="none" stroke="rgba(56,189,248,0.35)" strokeWidth="2" />
-                            <circle cx="124" cy="314" r="35" fill="none" stroke="rgba(96,165,250,0.35)" strokeWidth="2" />
-                            <circle cx="326" cy="314" r="35" fill="none" stroke="rgba(129,140,248,0.35)" strokeWidth="2" />
-                            <circle cx="354" cy="228" r="36" fill="none" stroke="rgba(251,191,36,0.45)" strokeWidth="2" />
+                            {/* 3 O'Clock HERO Solar UV / Lunar & Atmosphere Dual Gauge Arcs (cx=340, cy=220, r=57) */}
+                            <path d={describeArc(340, 220, 57, 200, 340)} fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth="4" strokeLinecap="round" />
+                            <path
+                              d={describeArc(340, 220, 57, 200, 200 + Math.min(140, (rainChance / 100) * 140))}
+                              fill="none"
+                              stroke="#38bdf8"
+                              strokeWidth="4"
+                              strokeLinecap="round"
+                              opacity="0.9"
+                            />
+                            <path d={describeArc(340, 220, 57, 20, 160)} fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth="4" strokeLinecap="round" />
+                            <path
+                              d={describeArc(340, 220, 57, 20, 20 + (weather === 'clear_night' ? 115 : Math.min(140, (uvIndex / 11) * 140)))}
+                              fill="none"
+                              stroke={weather === 'clear_night' ? '#c084fc' : '#fbbf24'}
+                              strokeWidth="4"
+                              strokeLinecap="round"
+                              opacity="0.9"
+                            />
+                            {/* Bottom Triad: 3 Future Weather Forecast Sub-Dial Gauge Rings */}
+                            <circle cx="148" cy="325" r="35" fill="none" stroke="rgba(56,189,248,0.45)" strokeWidth="2.5" />
+                            <circle cx="225" cy="350" r="35" fill="none" stroke="rgba(96,165,250,0.45)" strokeWidth="2.5" />
+                            <circle cx="302" cy="325" r="35" fill="none" stroke="rgba(129,140,248,0.45)" strokeWidth="2.5" />
                           </>
                         )}
                       </svg>
 
-                      {/* 1. UPPER-LEFT SUB-DIAL: Semi-Transparent Digital Clock (x=92, y=84, 100x100 on 450 grid) */}
+                      {/* 1. UPPER-LEFT (~10:30) SUB-DIAL: Digital Clock (x=108, y=64, 92x92 on 450 grid) */}
                       <div
-                        className="absolute rounded-full flex flex-col items-center justify-center backdrop-blur-[2px] border border-cyan-400/25"
+                        className="absolute rounded-full flex flex-col items-center justify-center backdrop-blur-[1px] border border-cyan-400/25"
                         style={{
-                          left: '20.44%',
-                          top: '18.67%',
-                          width: '22.22%',
-                          height: '22.22%',
-                          background: isAodMode ? 'rgba(5, 8, 17, 0.7)' : 'rgba(5, 8, 17, 0.10)',
+                          left: '24.0%',
+                          top: '14.22%',
+                          width: '20.44%',
+                          height: '20.44%',
+                          background: isAodMode ? 'rgba(5, 8, 17, 0.7)' : 'rgba(5, 8, 17, 0.08)',
                         }}
                       >
                         <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold uppercase tracking-widest leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
-                          {ampm}
+                          {is24Hour ? '24H' : ampm}
                         </span>
                         <span className="font-cyber font-black text-sm sm:text-base text-white tracking-tight leading-tight [text-shadow:_0_1px_3px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                           {hours}:{minutes}
                         </span>
                         {!isAodMode && (
-                          <span className="text-[9px] sm:text-[10px] font-mono text-white font-bold leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">:{seconds}</span>
+                          <span className="text-[9px] sm:text-[10px] font-mono text-white font-bold leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">:{seconds}s</span>
                         )}
                       </div>
 
-                      {/* 2. UPPER-RIGHT SUB-DIAL: Circular Date Calendar Pod (x=258, y=84, 100x100 on 450 grid) */}
+                      {/* 2. UPPER-RIGHT (~1:30) SUB-DIAL: Circular Date Calendar Pod (x=250, y=64, 92x92 on 450 grid) */}
                       <div
-                        className="absolute rounded-full flex flex-col items-center justify-center backdrop-blur-[2px] border border-purple-400/25"
+                        className="absolute rounded-full flex flex-col items-center justify-center backdrop-blur-[1px] border border-purple-400/25"
                         style={{
-                          left: '57.33%',
-                          top: '18.67%',
-                          width: '22.22%',
-                          height: '22.22%',
-                          background: isAodMode ? 'rgba(5, 8, 17, 0.7)' : 'rgba(5, 8, 17, 0.10)',
+                          left: '55.56%',
+                          top: '14.22%',
+                          width: '20.44%',
+                          height: '20.44%',
+                          background: isAodMode ? 'rgba(5, 8, 17, 0.7)' : 'rgba(5, 8, 17, 0.08)',
                         }}
                       >
                         <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold uppercase tracking-widest leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
@@ -538,16 +556,16 @@ export default function WatchSimulator({
                         </span>
                       </div>
 
-                      {/* 3. TOP-CENTER 12 O'CLOCK SUB-DIAL: Celestial / Sun & Moon Complication (x=191, y=32, 68x68) */}
+                      {/* 3. TOP-CENTER 12 O'CLOCK SUB-DIAL: Celestial / Sun & Moon Complication (x=193, y=28, 64x64) */}
                       {!isAodMode && (
                         <div
-                          className="absolute rounded-full flex flex-col items-center justify-center backdrop-blur-[2px]"
+                          className="absolute rounded-full flex flex-col items-center justify-center backdrop-blur-[1px]"
                           style={{
-                            left: '42.44%',
-                            top: '7.11%',
-                            width: '15.11%',
-                            height: '15.11%',
-                            background: 'rgba(5, 8, 17, 0.10)',
+                            left: '42.89%',
+                            top: '6.22%',
+                            width: '14.22%',
+                            height: '14.22%',
+                            background: 'rgba(5, 8, 17, 0.08)',
                           }}
                         >
                           <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
@@ -559,23 +577,26 @@ export default function WatchSimulator({
                         </div>
                       )}
 
-                      {/* 4. CENTER-BOTTOM HERO WEATHER DIAL (x=169, y=248, 112x112) */}
+                      {/* 4. 9 O'CLOCK HERO "NOW" WEATHER DIAL (x=48, y=158, 124x124 — MUCH BIGGER) */}
                       {!isAodMode && (
                         <div
-                          className="absolute rounded-full flex flex-col items-center justify-center backdrop-blur-[2px]"
+                          className="absolute rounded-full flex flex-col items-center justify-center backdrop-blur-[1px] border border-cyan-400/30"
                           style={{
-                            left: '37.56%',
-                            top: '55.11%',
-                            width: '24.89%',
-                            height: '24.89%',
-                            background: 'rgba(5, 8, 17, 0.12)',
+                            left: '10.67%',
+                            top: '35.11%',
+                            width: '27.56%',
+                            height: '27.56%',
+                            background: 'rgba(5, 8, 17, 0.10)',
                           }}
                         >
-                          <div className="scale-[0.65] -my-1.5">{currentWeather.icon}</div>
-                          <span className="font-cyber font-black text-sm sm:text-base text-white leading-none [text-shadow:_0_1px_3px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
+                          <span className="text-[7px] sm:text-[8px] font-mono text-white font-bold tracking-widest uppercase leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
+                            NOW
+                          </span>
+                          <div className="scale-75 -my-1">{currentWeather.icon}</div>
+                          <span className="font-cyber font-black text-base sm:text-xl text-white leading-none [text-shadow:_0_1px_3px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                             {currentWeather.temp}
                           </span>
-                          <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold truncate max-w-[76px] leading-tight [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
+                          <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold truncate max-w-[88px] leading-tight [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                             {currentWeather.condition}
                           </span>
                           <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
@@ -584,16 +605,49 @@ export default function WatchSimulator({
                         </div>
                       )}
 
-                      {/* 5. MID-LEFT FORECAST POD 1 (+1H / Day+1) (x=58, y=190, 76x76) */}
+                      {/* 5. 3 O'CLOCK HERO SOLAR UV / LUNAR & ATMOSPHERE DIAL (x=278, y=158, 124x124 — MUCH BIGGER) */}
                       {!isAodMode && (
                         <div
-                          className="absolute rounded-full flex flex-col items-center justify-center backdrop-blur-[2px]"
+                          className="absolute rounded-full flex flex-col items-center justify-center backdrop-blur-[1px] border border-amber-400/30"
                           style={{
-                            left: '12.89%',
-                            top: '42.22%',
+                            left: '61.78%',
+                            top: '35.11%',
+                            width: '27.56%',
+                            height: '27.56%',
+                            background: 'rgba(5, 8, 17, 0.10)',
+                          }}
+                        >
+                          <div className="text-lg sm:text-2xl leading-none mb-0.5 [text-shadow:_0_1px_3px_#000]">
+                            {weather === 'clear_night' ? '🌕' : '☀️'}
+                          </div>
+                          <span className="font-cyber font-black text-sm sm:text-base text-white leading-none [text-shadow:_0_1px_3px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
+                            {weather === 'clear_night' ? 'WAXING' : `UV ${uvIndex}`}
+                          </span>
+                          <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold leading-tight mt-0.5 [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
+                            {weather === 'clear_night'
+                              ? 'DAY 14/28 • 84%'
+                              : uvIndex <= 2
+                              ? 'LOW • SAFE'
+                              : uvIndex <= 5
+                              ? 'MODERATE'
+                              : 'HIGH UV'}
+                          </span>
+                          <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold leading-none mt-0.5 [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
+                            💧{rainChance}% RAIN
+                          </span>
+                        </div>
+                      )}
+
+                      {/* 6. BOTTOM TRIAD POD 1 (~7 O'CLOCK: +1H / Day+1) (x=110, y=287, 76x76) */}
+                      {!isAodMode && (
+                        <div
+                          className="absolute rounded-full flex flex-col items-center justify-center backdrop-blur-[1px]"
+                          style={{
+                            left: '24.44%',
+                            top: '63.78%',
                             width: '16.89%',
                             height: '16.89%',
-                            background: 'rgba(5, 8, 17, 0.10)',
+                            background: 'rgba(5, 8, 17, 0.08)',
                           }}
                         >
                           <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
@@ -608,16 +662,16 @@ export default function WatchSimulator({
                         </div>
                       )}
 
-                      {/* 6. LOWER-LEFT FORECAST POD 2 (+2H / Day+2) (x=87, y=277, 74x74) */}
+                      {/* 7. BOTTOM TRIAD POD 2 (6 O'CLOCK CENTER: +2H / Day+2) (x=187, y=312, 76x76) */}
                       {!isAodMode && (
                         <div
-                          className="absolute rounded-full flex flex-col items-center justify-center backdrop-blur-[2px]"
+                          className="absolute rounded-full flex flex-col items-center justify-center backdrop-blur-[1px]"
                           style={{
-                            left: '19.33%',
-                            top: '61.56%',
-                            width: '16.44%',
-                            height: '16.44%',
-                            background: 'rgba(5, 8, 17, 0.10)',
+                            left: '41.56%',
+                            top: '69.33%',
+                            width: '16.89%',
+                            height: '16.89%',
+                            background: 'rgba(5, 8, 17, 0.08)',
                           }}
                         >
                           <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
@@ -632,16 +686,16 @@ export default function WatchSimulator({
                         </div>
                       )}
 
-                      {/* 7. LOWER-RIGHT FORECAST POD 3 (+3H / Day+3) (x=289, y=277, 74x74) */}
+                      {/* 8. BOTTOM TRIAD POD 3 (~5 O'CLOCK: +3H / Day+3) (x=264, y=287, 76x76) */}
                       {!isAodMode && (
                         <div
-                          className="absolute rounded-full flex flex-col items-center justify-center backdrop-blur-[2px]"
+                          className="absolute rounded-full flex flex-col items-center justify-center backdrop-blur-[1px]"
                           style={{
-                            left: '64.22%',
-                            top: '61.56%',
-                            width: '16.44%',
-                            height: '16.44%',
-                            background: 'rgba(5, 8, 17, 0.10)',
+                            left: '58.67%',
+                            top: '63.78%',
+                            width: '16.89%',
+                            height: '16.89%',
+                            background: 'rgba(5, 8, 17, 0.08)',
                           }}
                         >
                           <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
@@ -652,30 +706,6 @@ export default function WatchSimulator({
                           </span>
                           <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
                             {forecastMode === 'hourly' ? '💧40%' : 'L:55°'}
-                          </span>
-                        </div>
-                      )}
-
-                      {/* 8. MID-RIGHT ATMOSPHERE SUB-DIAL: UV Index & Precipitation / Lunar (x=316, y=190, 76x76) */}
-                      {!isAodMode && (
-                        <div
-                          className="absolute rounded-full flex flex-col items-center justify-center backdrop-blur-[2px]"
-                          style={{
-                            left: '70.22%',
-                            top: '42.22%',
-                            width: '16.89%',
-                            height: '16.89%',
-                            background: 'rgba(5, 8, 17, 0.10)',
-                          }}
-                        >
-                          <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
-                            💧{rainChance}%
-                          </span>
-                          <span className="text-[11px] sm:text-xs font-cyber font-bold text-white leading-tight [text-shadow:_0_1px_3px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
-                            {weather === 'clear_night' ? '🌕 84%' : `UV ${uvIndex}`}
-                          </span>
-                          <span className="text-[8px] sm:text-[9px] font-mono text-white font-bold leading-none [text-shadow:_0_1px_2px_#000,_-1px_0_#000,_1px_0_#000,_0_-1px_#000]">
-                            {weather === 'clear_night' ? 'WAXING' : uvIndex >= 6 ? 'HIGH' : 'LOW'}
                           </span>
                         </div>
                       )}
