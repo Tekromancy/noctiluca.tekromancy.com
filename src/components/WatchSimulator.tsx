@@ -19,7 +19,8 @@ import {
   RotateCcw,
   Shuffle,
   ExternalLink,
-  Clock
+  Clock,
+  EyeOff
 } from 'lucide-react';
 import {
   PublicDomainArtwork,
@@ -58,6 +59,7 @@ export default function WatchSimulator({
   const [glassTheme, setGlassTheme] = useState<GlassTheme>(initialTheme);
   const [forecastMode, setForecastMode] = useState<'hourly' | 'daily'>('hourly');
   const [isAodMode, setIsAodMode] = useState(false);
+  const [blackBackground, setBlackBackground] = useState(false);
 
   // Public domain artwork state (randomly selected per weather state)
   const [showPublicDomainArt, setShowPublicDomainArt] = useState(true);
@@ -260,13 +262,13 @@ export default function WatchSimulator({
                 {/* Watch Canvas / Screen */}
                 <div
                   className={`w-full h-full relative flex flex-col items-center justify-between p-4 transition-all duration-700 ${
-                    isAodMode
+                    isAodMode || blackBackground
                       ? 'bg-black text-slate-400'
                       : `bg-gradient-to-b ${currentWeather.bgGradient} text-white`
                   }`}
                 >
                   {/* Randomly Selected Public Domain Artwork Layer (Enhanced opacity, softened vignette) */}
-                  {!isAodMode && showPublicDomainArt && activeArtwork && (
+                  {!isAodMode && !blackBackground && showPublicDomainArt && activeArtwork && (
                     <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-full">
                       <Image
                         key={activeArtwork.id}
@@ -1033,6 +1035,7 @@ export default function WatchSimulator({
                     setUvIndex(3);
                     setNotifications(2);
                     setIsAodMode(false);
+                    setBlackBackground(false);
                     setShowPublicDomainArt(true);
                     setClockStyle('digital');
                   }}
@@ -1255,6 +1258,19 @@ export default function WatchSimulator({
                 >
                   <Eye className="w-4 h-4" />
                   <span>{isAodMode ? 'AOD Ambient: ACTIVE' : 'Toggle AOD Ambient'}</span>
+                </button>
+
+                <button
+                  onClick={() => setBlackBackground(!blackBackground)}
+                  className={`px-4 py-2 rounded-xl font-cyber text-xs tracking-wider uppercase font-bold border transition-all flex items-center space-x-2 ${
+                    blackBackground
+                      ? 'bg-cyan-950/80 border-cyan-400 text-cyan-300 shadow-glow-cyan'
+                      : 'bg-obsidian-950 border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                  }`}
+                  title="WFF Long-Press Option: Disable background images and weather art for a pure black background"
+                >
+                  <EyeOff className="w-4 h-4" />
+                  <span>{blackBackground ? '✦ Black BG (ON)' : 'Black BG: OFF'}</span>
                 </button>
 
                 <button
