@@ -122,7 +122,7 @@ export default function DocSection() {
                 <div className="flex items-center space-x-2 text-xs font-mono text-cyan-400 mb-1">
                   <span>SPECIFICATION</span>
                   <span>•</span>
-                  <span>WEAR OS 5 (API 34+)</span>
+                  <span>WEAR OS 5 (API 35+)</span>
                 </div>
                 <h3 className="text-2xl font-cyber font-bold text-white">
                   Zero-Code Declarative Architecture (WFF v2)
@@ -165,7 +165,7 @@ export default function DocSection() {
                     </tr>
                     <tr>
                       <td className="py-3 px-4 font-semibold text-white">Minimum Target SDK</td>
-                      <td className="py-3 px-4 text-cyan-300">Wear OS 5 (API 34) / Android 14+</td>
+                      <td className="py-3 px-4 text-cyan-300">Wear OS 5 (API 35+) / Android 15+</td>
                       <td className="py-3 px-4 text-slate-400">API 26+ (Deprecated WFF 1)</td>
                     </tr>
                   </tbody>

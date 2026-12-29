@@ -21,7 +21,7 @@ export default function DownloadSection() {
             <div className="lg:col-span-8 space-y-5">
               <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-cyan-950/80 border border-cyan-400/30 text-cyan-300 font-mono text-xs">
                 <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-                <span>READY FOR DEPLOYMENT // WEAR OS 5 (API 34+)</span>
+                <span>READY FOR DEPLOYMENT // WEAR OS 5 (API 35+)</span>
               </div>
 
               <h2 className="text-3xl sm:text-5xl font-cyber font-black tracking-tight text-white uppercase">
@@ -51,7 +51,7 @@ export default function DownloadSection() {
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
                 <a
-                  href="https://play.google.com/store/apps/details?id=com.noctiluca.watchface"
+                  href="https://play.google.com/apps/testing/com.noctiluca.watchface"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-7 py-4 rounded-xl font-cyber text-sm tracking-wider uppercase font-bold text-obsidian-950 bg-gradient-to-r from-cyan-400 to-sky-300 hover:from-cyan-300 hover:to-white transition-all duration-300 shadow-glow-cyan flex items-center space-x-2.5"
